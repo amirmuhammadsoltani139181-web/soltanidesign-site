@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211711">
+
+<title>NOVA SKIN | Soltani Design</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Estedad:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark:#211711;
+  --brown:#302019;
+  --caramel:#B69A7B;
+  --cream:#F0E7D9;
+  --muted:#a89786;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--dark);
+  color:var(--cream);
+  font-family:'Estedad',sans-serif;
+  overflow-x:hidden;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.container {
+  width:min(1160px,90%);
+  margin:auto;
+}
+
+/* HEADER */
+
+header {
+  height:85px;
+  border-bottom:1px solid rgba(240,231,217,.1);
+  display:flex;
+  align-items:center;
+}
+
+.nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-family:'DM Sans',sans-serif;
+  font-weight:800;
+  font-size:19px;
+  letter-spacing:2px;
+  direction:ltr;
+}
+
+.logo span {
+  color:var(--caramel);
+}
+
+.menu {
+  display:flex;
+  align-items:center;
+  gap:32px;
+  font-size:13px;
+  color:#c7b9aa;
+}
+
+.menu a {
+  transition:.3s;
+}
+
+.menu a:hover {
+  color:var(--caramel);
+}
+
+.contact-link {
+  border:1px solid rgba(182,154,123,.5);
+  padding:10px 20px;
+  border-radius:30px;
+}
+
+/* HERO */
+
+.hero {
+  padding:100px 0 70px;
+}
+
+.eyebrow {
+  color:var(--caramel);
+  font-family:'DM Sans',sans-serif;
+  letter-spacing:3px;
+  font-size:12px;
+  margin-bottom:22px;
+  direction:ltr;
+}
+
+.hero h1 {
+  font-family:'DM Sans',sans-serif;
+  direction:ltr;
+  text-align:right;
+  font-size:clamp(48px,9vw,100px);
+  line-height:1.2;
+  letter-spacing:3px;
+}
+
+.hero h1 span {
+  color:var(--caramel);
+}
+
+.hero-info {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-top:35px;
+}
+
+.hero-info p {
+  max-width:580px;
+  color:#b6a797;
+  line-height:2.5;
+  font-size:14px;
+}
+
+.project-type {
+  color:var(--caramel);
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;
+  letter-spacing:2px;
+  direction:ltr;
+  white-space:nowrap;
+}
+
+/* COVER */
+
+.cover {
+  width:100%;
+  height:520px;
+  overflow:hidden;
+  border-radius:24px;
+  background:#e9dfd1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.cover img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+/* INTRO */
+
+.intro {
+  padding:100px 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+
+.intro h2 {
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.8;
+}
+
+.intro h2 span {
+  color:var(--caramel);
+}
+
+.intro p {
+  color:#b6a797;
+  font-size:14px;
+  line-height:2.7;
+}
+
+/* GALLERY */
+
+.gallery-section {
+  padding:70px 0 110px;
+  background:#2b1d16;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:45px;
+}
+
+.section-heading h2 {
+  font-size:clamp(28px,5vw,42px);
+}
+
+.section-heading span {
+  font-family:'DM Sans',sans-serif;
+  color:var(--caramel);
+  letter-spacing:2px;
+  font-size:12px;
+  direction:ltr;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:25px;
+  align-items:stretch;
+}
+
+.gallery-item {
+  height:400px;
+  overflow:hidden;
+  border-radius:18px;
+  background:#e9dfd1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+}
+
+.gallery-item img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  transition:transform .7s;
+}
+
+.gallery-item:hover img {
+  transform:scale(1.025);
+}
+
+.gallery-item.wide {
+  grid-column:1 / -1;
+  height:460px;
+}
+
+/* CONCEPT */
+
+.concept {
+  padding:100px 0;
+  text-align:center;
+}
+
+.concept .eyebrow {
+  text-align:center;
+}
+
+.concept h2 {
+  font-size:clamp(30px,5vw,50px);
+  margin-bottom:25px;
+}
+
+.concept p {
+  max-width:700px;
+  margin:auto;
+  color:#b6a797;
+  font-size:14px;
+  line-height:2.7;
+}
+
+/* CTA */
+
+.cta {
+  padding:80px 0;
+  text-align:center;
+  border-top:1px solid rgba(240,231,217,.1);
+}
+
+.cta h2 {
+  font-size:clamp(28px,5vw,45px);
+  margin-bottom:25px;
+}
+
+.cta-btn {
+  display:inline-block;
+  background:var(--caramel);
+  color:var(--dark);
+  padding:14px 30px;
+  border-radius:30px;
+  font-size:12px;
+  transition:.3s;
+}
+
+.cta-btn:hover {
+  background:var(--cream);
+  transform:translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid rgba(240,231,217,.1);
+  padding:30px 0;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer-content {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s,transform .8s;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+
+  header {
+    height:70px;
+  }
+
+  .menu {
+    gap:13px;
+    font-size:11px;
+  }
+
+  .menu a:nth-child(2) {
+    display:none;
+  }
+
+  .contact-link {
+    padding:8px 12px;
+  }
+
+  .hero {
+    padding:70px 0 45px;
+  }
+
+  .hero-info {
+    flex-direction:column;
+    align-items:start;
+  }
+
+  .cover {
+    height:340px;
+    padding:10px;
+  }
+
+  .intro {
+    grid-template-columns:1fr;
+    gap:25px;
+    padding:65px 0;
+  }
+
+  .gallery {
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  .gallery-item {
+    height:340px;
+    padding:10px;
+  }
+
+  .gallery-item.wide {
+    grid-column:auto;
+    height:340px;
+  }
+
+  .section-heading {
+    align-items:start;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .gallery-section {
+    padding:60px 0 75px;
+  }
+
+  .concept {
+    padding:70px 0;
+  }
+
+  .cta {
+    padding:65px 0;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce) {
+
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a href="index.html" class="logo">
+      SOLTANI<span>.</span>DESIGN
+    </a>
+
+    <nav class="menu">
+      <a href="index.html">خانه</a>
+      <a href="portfolio.html">نمونه‌کارها</a>
+      <a href="about.html">درباره من</a>
+      <a href="contact.html" class="contact-link">همکاری ↗</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="container hero reveal">
+
+  <div class="eyebrow">BRAND IDENTITY / BEAUTY</div>
+
+  <h1>
+    NOVA <span>SKIN</span>
+  </h1>
+
+  <div class="hero-info">
+
+    <p>
+      طراحی هویت بصری برند NOVA SKIN؛
+      برندی در حوزه زیبایی و مراقبت از پوست،
+      با رویکردی مینیمال، ظریف و مدرن.
+      این هویت با تمرکز بر سادگی، لطافت
+      و ایجاد تصویری منسجم از برند شکل گرفته است.
+    </p>
+
+    <div class="project-type">
+      BRAND IDENTITY
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COVER -->
+
+<section class="container reveal">
+
+  <div class="cover">
+
+    <img
+      src="462/NOVA-SKIN/nova-skin-01.jpg"
+      alt="NOVA SKIN brand identity cover">
+
+  </div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="container intro reveal">
+
+  <div>
+
+    <div class="eyebrow">THE BRAND</div>
+
+    <h2>
+      زیبایی در<br>
+      <span>سادگی نهفته است.</span>
+    </h2>
+
+  </div>
+
+  <p>
+    NOVA SKIN با هدف ارائه تصویری مدرن و
+    قابل اعتماد در حوزه مراقبت از پوست طراحی شده است.
+    زبان بصری این برند بر پایه ترکیب رنگ‌های
+    ملایم، فرم‌های ساده و ساختاری منظم شکل گرفته
+    تا تجربه‌ای هماهنگ و به‌یادماندنی ایجاد کند.
+  </p>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery-section">
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+
+      <h2>گالری پروژه</h2>
+
+      <span>VISUAL IDENTITY / 08 IMAGES</span>
+
+    </div>
+
+    <div class="gallery">
+
+      <div class="gallery-item wide reveal">
+        <img
+          src="462/NOVA-SKIN/nova-skin-02.jpg"
+          alt="NOVA SKIN visual identity 02">
+      </div>
+
+      <div class="gallery-item reveal">
+        <img
+          src="462/NOVA-SKIN/nova-skin-03.jpg"
+          alt="NOVA SKIN visual identity 03">
+      </div>
+
+      <div class="gallery-item reveal">
+        <img
+          src="462/NOVA-SKIN/nova-skin-04.jpg"
+          alt="NOVA SKIN visual identity 04">
+      </div>
+
+      <div class="gallery-item reveal">
+        <img
+          src="462/NOVA-SKIN/nova-skin-05.jpg"
+          alt="NOVA SKIN visual identity 05">
+      </div>
+
+      <div class="gallery-item reveal">
+        <img
+          src="462/NOVA-SKIN/nova-skin-06.jpg"
+          alt="NOVA SKIN visual identity 06">
+      </div>
+
+      <div class="gallery-item wide reveal">
+        <img
+          src="462/NOVA-SKIN/nova-skin-07.jpg"
+          alt="NOVA SKIN visual identity 07">
+      </div>
+
+      <div class="gallery-item reveal">
+        <img
+          src="462/NOVA-SKIN/nova-skin-08.jpg"
+          alt="NOVA SKIN visual identity 08">
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONCEPT -->
+
+<section class="container concept reveal">
+
+  <div class="eyebrow">DESIGN APPROACH</div>
+
+  <h2>هویتی فراتر از یک لوگو</h2>
+
+  <p>
+    در طراحی NOVA SKIN تلاش شده است تمام عناصر
+    بصری در کنار یکدیگر یک زبان واحد بسازند.
+    از ساختار لوگو تا کاربرد رنگ و نحوه ارائه
+    برند، همه چیز با هدف ایجاد هویتی منسجم،
+    ظریف و قابل تشخیص در نظر گرفته شده است.
+  </p>
+
+</section>
+
+<!-- CTA -->
+
+<section class="container cta reveal">
+
+  <h2>پروژه بعدی می‌تواند متعلق به شما باشد.</h2>
+
+  <a href="contact.html" class="cta-btn">
+    شروع همکاری ↗
+  </a>
+
+</section>
+
+</main>
+
+<footer>
+
+  <div class="container footer-content">
+
+    <span>© 2026 Soltani Design</span>
+
+    <span>Amir Mohammad Soltani</span>
+
+  </div>
+
+</footer>
+
+<script>
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add('show');
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, { threshold:0.1 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>

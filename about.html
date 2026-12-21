@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211711">
+<title>درباره من | Soltani Design</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Estedad:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#211711;
+--dark:#302019;
+--brown:#684B38;
+--gold:#B69A7B;
+--cream:#F0E7D9;
+--muted:#B7A99A;
+--line:rgba(182,154,123,.22);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+background:var(--bg);
+color:var(--cream);
+font-family:'Estedad',sans-serif;
+line-height:1.9;
+}
+
+a{text-decoration:none;color:inherit}
+
+.container{
+width:min(1180px,90%);
+margin:auto;
+}
+
+/* HEADER */
+
+header{
+height:85px;
+display:flex;
+align-items:center;
+border-bottom:1px solid var(--line);
+background:rgba(33,23,17,.97);
+position:relative;
+z-index:5;
+}
+
+.nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.brand{
+font-family:'DM Sans',sans-serif;
+direction:ltr;
+letter-spacing:3px;
+font-weight:700;
+font-size:18px;
+color:var(--gold);
+white-space:nowrap;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+font-size:13px;
+color:var(--muted);
+}
+
+.nav-links a{
+transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+color:var(--gold);
+}
+
+.back{
+font-size:12px;
+color:var(--gold);
+border:1px solid var(--line);
+padding:8px 15px;
+white-space:nowrap;
+transition:.3s;
+}
+
+.back:hover{
+background:var(--gold);
+color:var(--bg);
+}
+
+/* HERO */
+
+.hero{
+min-height:570px;
+display:flex;
+align-items:center;
+position:relative;
+overflow:hidden;
+border-bottom:1px solid var(--line);
+background:
+radial-gradient(circle at 15% 50%,rgba(182,154,123,.12),transparent 35%),
+var(--bg);
+}
+
+.hero::after{
+content:"SD";
+position:absolute;
+left:-35px;
+top:50%;
+transform:translateY(-50%);
+font-family:'DM Sans',sans-serif;
+font-size:clamp(230px,40vw,480px);
+font-weight:700;
+color:rgba(182,154,123,.045);
+direction:ltr;
+pointer-events:none;
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+max-width:760px;
+padding:90px 0;
+}
+
+.eyebrow{
+font-family:'DM Sans',sans-serif;
+direction:ltr;
+display:inline-block;
+color:var(--gold);
+letter-spacing:4px;
+font-size:11px;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-size:clamp(42px,8vw,82px);
+font-weight:600;
+line-height:1.5;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+color:var(--muted);
+font-size:15px;
+max-width:620px;
+margin-top:20px;
+}
+
+.hero-actions{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:35px;
+}
+
+.btn{
+padding:11px 26px;
+border:1px solid var(--gold);
+font-size:13px;
+transition:.3s;
+display:inline-block;
+}
+
+.btn.primary{
+background:var(--gold);
+color:var(--bg);
+}
+
+.btn:hover{
+background:var(--cream);
+color:var(--bg);
+border-color:var(--cream);
+}
+
+/* GENERAL */
+
+section{padding:95px 0}
+
+.section-number{
+font-family:'DM Sans',sans-serif;
+direction:ltr;
+display:inline-block;
+font-size:11px;
+letter-spacing:3px;
+color:var(--gold);
+}
+
+.section-title{
+font-size:30px;
+font-weight:500;
+margin-top:8px;
+}
+
+.section-desc{
+color:var(--muted);
+font-size:14px;
+max-width:650px;
+margin-top:15px;
+}
+
+/* ABOUT */
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr .85fr;
+gap:65px;
+align-items:center;
+}
+
+.about-text p{
+font-size:14px;
+color:var(--muted);
+margin-top:20px;
+}
+
+.profile-card{
+min-height:420px;
+background:
+linear-gradient(145deg,rgba(182,154,123,.18),transparent 60%),
+var(--dark);
+border:1px solid var(--line);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+position:relative;
+overflow:hidden;
+}
+
+.profile-card::before,
+.profile-card::after{
+content:"";
+position:absolute;
+width:240px;
+height:240px;
+border:1px solid rgba(182,154,123,.25);
+transform:rotate(45deg);
+}
+
+.profile-card::after{
+width:190px;
+height:190px;
+}
+
+.profile-monogram{
+font-family:'DM Sans',sans-serif;
+font-size:145px;
+font-weight:500;
+color:var(--gold);
+z-index:1;
+direction:ltr;
+line-height:1.3;
+}
+
+.profile-caption{
+z-index:1;
+font-family:'DM Sans',sans-serif;
+letter-spacing:4px;
+font-size:11px;
+color:var(--muted);
+direction:ltr;
+}
+
+/* STATS */
+
+.stats{
+background:var(--dark);
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);
+}
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.stat{
+text-align:center;
+padding:25px 10px;
+border-left:1px solid var(--line);
+}
+
+.stat:last-child{border-left:0}
+
+.stat strong{
+font-family:'DM Sans',sans-serif;
+direction:ltr;
+display:block;
+font-size:48px;
+font-weight:500;
+color:var(--gold);
+}
+
+.stat span{
+font-size:13px;
+color:var(--muted);
+}
+
+/* ACHIEVEMENTS */
+
+.achievements{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+margin-top:40px;
+}
+
+.achievement{
+padding:28px;
+background:var(--dark);
+border:1px solid var(--line);
+transition:.3s;
+}
+
+.achievement:hover{
+border-color:var(--gold);
+transform:translateY(-4px);
+}
+
+.achievement-number{
+font-family:'DM Sans',sans-serif;
+direction:ltr;
+font-size:12px;
+color:var(--gold);
+}
+
+.achievement h3{
+font-size:17px;
+font-weight:500;
+margin-top:12px;
+}
+
+.achievement p{
+font-size:13px;
+color:var(--muted);
+margin-top:8px;
+}
+
+/* SKILLS */
+
+.skills-section{
+background:var(--dark);
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);
+}
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+margin-top:40px;
+}
+
+.skill{
+padding:28px;
+background:var(--bg);
+border:1px solid var(--line);
+}
+
+.skill h3{
+font-family:'DM Sans',sans-serif;
+direction:ltr;
+text-align:left;
+font-size:23px;
+font-weight:500;
+color:var(--gold);
+}
+
+.skill p{
+font-size:13px;
+color:var(--muted);
+margin-top:8px;
+}
+
+/* PHILOSOPHY */
+
+.approach{
+background:var(--dark);
+}
+
+.approach-content{max-width:850px}
+
+.approach-content p{
+color:var(--muted);
+font-size:15px;
+margin-top:22px;
+}
+
+.quote{
+margin-top:35px;
+padding-right:22px;
+border-right:2px solid var(--gold);
+color:var(--gold)!important;
+font-size:20px!important;
+}
+
+/* CTA */
+
+.cta{text-align:center}
+
+.cta h2{
+font-size:clamp(27px,5vw,43px);
+font-weight:500;
+}
+
+.cta p{
+font-size:14px;
+color:var(--muted);
+margin:15px auto 28px;
+max-width:600px;
+}
+
+/* FOOTER */
+
+footer{
+padding:30px 0;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:12px;
+}
+
+.footer-content{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+.nav{gap:12px}
+.nav-links{gap:15px}
+.brand{font-size:15px;letter-spacing:2px}
+.back{font-size:11px;padding:7px 10px}
+}
+
+@media(max-width:750px){
+header{height:auto;min-height:75px}
+.nav{flex-wrap:wrap;padding:15px 0}
+.nav-links{
+order:3;
+width:100%;
+justify-content:center;
+gap:22px;
+padding-top:12px;
+border-top:1px solid var(--line);
+font-size:12px;
+}
+.back{margin-right:auto}
+.hero{min-height:520px}
+section{padding:70px 0}
+.about-grid{grid-template-columns:1fr;gap:35px}
+.profile-card{min-height:300px}
+.profile-monogram{font-size:115px}
+.stats-grid{grid-template-columns:1fr}
+.stat{border-left:0;border-bottom:1px solid var(--line)}
+.stat:last-child{border-bottom:0}
+.achievements,.skills-grid{grid-template-columns:1fr}
+.section-title{font-size:25px}
+}
+
+@media(max-width:390px){
+.brand{font-size:13px}
+.back{font-size:10px;padding:6px 8px}
+.nav-links{gap:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+
+<a href="index.html" class="brand">SOLTANI DESIGN</a>
+
+<nav class="nav-links">
+<a href="index.html">خانه</a>
+<a href="portfolio.html">نمونه‌کارها</a>
+<a href="about.html" class="active">درباره من</a>
+<a href="contact.html">ارتباط</a>
+</nav>
+
+<a href="portfolio.html" class="back">بازگشت به نمونه‌کارها ←</a>
+
+</div>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+
+<span class="eyebrow">ABOUT THE DESIGNER</span>
+
+<h1>
+طراحی با نگاه<br>
+<span>هویت‌ساز و خلاقانه</span>
+</h1>
+
+<p>
+من امیر محمد سلطانی هستم؛ طراح گرافیک با پنج سال تجربه
+در زمینه طراحی هویت بصری، لوگو و سیستم‌های گرافیکی.
+تمرکز من بر خلق هویت‌هایی متمایز، هدفمند و ماندگار است.
+</p>
+
+<div class="hero-actions">
+<a href="portfolio.html" class="btn primary">مشاهده نمونه‌کارها</a>
+<a href="contact.html" class="btn">شروع همکاری</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="about-grid">
+
+<div class="about-text">
+<span class="section-number">01 / INTRODUCTION</span>
+<h2 class="section-title">درباره من</h2>
+
+<p>
+طراحی گرافیک برای من فراتر از ساختن یک تصویر زیباست؛
+فرآیندی برای انتقال مفهوم، ساخت شخصیت برند و ایجاد ارتباط
+میان یک کسب‌وکار و مخاطبان آن است.
+</p>
+
+<p>
+در طول پنج سال فعالیت در حوزه طراحی گرافیک،
+تجربه کار با پروژه‌های مختلف و توسعه نگاه بصری خود را
+به دست آورده‌ام. بخش مهمی از تمرکز حرفه‌ای من بر طراحی
+هویت بصری و ایجاد سیستم‌های منسجم برای برندهاست.
+</p>
+
+<p>
+در مسیر طراحی، تلاش می‌کنم هر پروژه را با توجه به شخصیت،
+اهداف و مخاطبان آن بررسی کنم و به راهکاری برسم که
+علاوه بر زیبایی، معنا و هویت مشخصی داشته باشد.
+</p>
+</div>
+
+<div class="profile-card">
+<div class="profile-monogram">SD</div>
+<div class="profile-caption">AMIR MOHAMMAD SOLTANI</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="stats">
+<div class="container">
+<div class="stats-grid">
+
+<div class="stat">
+<strong>05+</strong>
+<span>سال تجربه طراحی</span>
+</div>
+
+<div class="stat">
+<strong>02</strong>
+<span>نرم‌افزار تخصصی اصلی</span>
+</div>
+
+<div class="stat">
+<strong>01</strong>
+<span>مقام اول استانی المپیاد مهارت</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+
+<span class="section-number">02 / EXPERIENCE & ACHIEVEMENTS</span>
+<h2 class="section-title">سوابق و دستاوردها</h2>
+
+<p class="section-desc">
+فعالیت‌ها و دستاوردهایی که بخشی از مسیر حرفه‌ای من در طراحی گرافیک را شکل داده‌اند.
+</p>
+
+<div class="achievements">
+
+<div class="achievement">
+<span class="achievement-number">01 / EXPERIENCE</span>
+<h3>پنج سال فعالیت در طراحی گرافیک</h3>
+<p>تجربه در زمینه طراحی لوگو، هویت بصری و توسعه زبان گرافیکی برندها.</p>
+</div>
+
+<div class="achievement">
+<span class="achievement-number">02 / MEMBERSHIP</span>
+<h3>عضو متنا</h3>
+<p>عضویت در مجموعه متنا در مسیر فعالیت‌های مرتبط با طراحی.</p>
+</div>
+
+<div class="achievement">
+<span class="achievement-number">03 / MEMBERSHIP</span>
+<h3>عضو مجمع طراحان گرافیک</h3>
+<p>حضور در جمع فعالان و طراحان حوزه گرافیک.</p>
+</div>
+
+<div class="achievement">
+<span class="achievement-number">04 / AWARD</span>
+<h3>مقام اول استانی المپیاد مهارت</h3>
+<p>کسب مقام اول در سطح استانی در حوزه مهارت‌های گرافیک.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="skills-section">
+<div class="container">
+
+<span class="section-number">03 / EXPERTISE</span>
+<h2 class="section-title">مهارت‌ها و ابزارها</h2>
+
+<p class="section-desc">
+ابزارهای اصلی من برای تبدیل ایده‌های خلاقانه به خروجی‌های بصری.
+</p>
+
+<div class="skills-grid">
+
+<div class="skill">
+<h3>Adobe Photoshop</h3>
+<p>طراحی گرافیک، ترکیب‌بندی، ویرایش تصاویر و توسعه ارائه‌های بصری.</p>
+</div>
+
+<div class="skill">
+<h3>Adobe Illustrator</h3>
+<p>طراحی لوگو، نشانه، عناصر وکتور و ساختارهای گرافیکی هویت برند.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="approach">
+<div class="container">
+
+<div class="approach-content">
+<span class="section-number">04 / DESIGN PHILOSOPHY</span>
+<h2 class="section-title">نگاه من به طراحی</h2>
+
+<p>
+هر برند داستان، شخصیت و هدف خاص خودش را دارد.
+وظیفه طراحی هویت بصری این است که این ویژگی‌ها را
+به زبانی قابل مشاهده، منسجم و قابل تشخیص تبدیل کند.
+</p>
+
+<p>
+برای من، یک طراحی موفق باید هم از نظر زیبایی‌شناسی
+قابل توجه باشد و هم بتواند پیام برند را به‌درستی منتقل کند.
+به همین دلیل، مفهوم، سادگی، تناسب و انسجام را در فرآیند
+طراحی جدی می‌گیرم.
+</p>
+
+<p class="quote">
+«هویت بصری قوی، فقط دیده نمی‌شود؛ در ذهن مخاطب باقی می‌ماند.»
+</p>
+
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+
+<span class="section-number">05 / LET'S WORK TOGETHER</span>
+<h2>برای ساخت یک هویت متمایز آماده‌ام.</h2>
+
+<p>
+اگر به دنبال طراحی هویت بصری حرفه‌ای و هدفمند برای برند خود هستید،
+می‌توانیم درباره پروژه شما صحبت کنیم.
+</p>
+
+<a href="contact.html" class="btn primary">ارتباط و همکاری</a>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer-content">
+<span class="brand">SOLTANI DESIGN</span>
+<span>© 2026 All Rights Reserved</span>
+<span>Amir Mohammad Soltani</span>
+</div>
+</footer>
+
+</body>
+</html>
