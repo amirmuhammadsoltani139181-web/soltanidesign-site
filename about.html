@@ -76,14 +76,10 @@ font-size:13px;
 color:var(--muted);
 }
 
-.nav-links a{
-transition:.3s;
-}
+.nav-links a{transition:.3s}
 
 .nav-links a:hover,
-.nav-links a.active{
-color:var(--gold);
-}
+.nav-links a.active{color:var(--gold)}
 
 .back{
 font-size:12px;
@@ -226,51 +222,48 @@ color:var(--muted);
 margin-top:20px;
 }
 
+/* PROFILE IMAGE */
+
 .profile-card{
 min-height:420px;
-background:
-linear-gradient(145deg,rgba(182,154,123,.18),transparent 60%),
-var(--dark);
+height:480px;
+background:var(--dark);
 border:1px solid var(--line);
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
 position:relative;
 overflow:hidden;
 }
 
-.profile-card::before,
+.profile-image{
+width:100%;
+height:100%;
+display:block;
+object-fit:cover;
+object-position:center 25%;
+}
+
 .profile-card::after{
 content:"";
 position:absolute;
-width:240px;
-height:240px;
-border:1px solid rgba(182,154,123,.25);
-transform:rotate(45deg);
-}
-
-.profile-card::after{
-width:190px;
-height:190px;
-}
-
-.profile-monogram{
-font-family:'DM Sans',sans-serif;
-font-size:145px;
-font-weight:500;
-color:var(--gold);
-z-index:1;
-direction:ltr;
-line-height:1.3;
+inset:45% 0 0;
+background:linear-gradient(
+to bottom,
+transparent,
+rgba(33,23,17,.88)
+);
+pointer-events:none;
 }
 
 .profile-caption{
-z-index:1;
+position:absolute;
+z-index:2;
+bottom:22px;
+left:0;
+right:0;
+text-align:center;
 font-family:'DM Sans',sans-serif;
-letter-spacing:4px;
+letter-spacing:3px;
 font-size:11px;
-color:var(--muted);
+color:var(--cream);
 direction:ltr;
 }
 
@@ -388,9 +381,7 @@ margin-top:8px;
 
 /* PHILOSOPHY */
 
-.approach{
-background:var(--dark);
-}
+.approach{background:var(--dark)}
 
 .approach-content{max-width:850px}
 
@@ -466,8 +457,7 @@ font-size:12px;
 .hero{min-height:520px}
 section{padding:70px 0}
 .about-grid{grid-template-columns:1fr;gap:35px}
-.profile-card{min-height:300px}
-.profile-monogram{font-size:115px}
+.profile-card{min-height:300px;height:390px}
 .stats-grid{grid-template-columns:1fr}
 .stat{border-left:0;border-bottom:1px solid var(--line)}
 .stat:last-child{border-bottom:0}
@@ -504,6 +494,8 @@ section{padding:70px 0}
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero">
 <div class="container">
 <div class="hero-content">
@@ -516,9 +508,10 @@ section{padding:70px 0}
 </h1>
 
 <p>
-من امیر محمد سلطانی هستم؛ طراح گرافیک با پنج سال تجربه
+من امیر محمد سلطانی هستم؛ طراح گرافیک ۱۴ ساله با پنج سال سابقه فعالیت
 در زمینه طراحی هویت بصری، لوگو و سیستم‌های گرافیکی.
-تمرکز من بر خلق هویت‌هایی متمایز، هدفمند و ماندگار است.
+در مسیر فعالیت حرفه‌ای خود، تجربه همکاری با مجموعه‌های آموزشی و فرهنگی
+از جمله مؤسسه آموزشی ماز و مجموعه فرهنگی کمیکا را داشته‌ام.
 </p>
 
 <div class="hero-actions">
@@ -530,6 +523,8 @@ section{padding:70px 0}
 </div>
 </section>
 
+<!-- ABOUT -->
+
 <section>
 <div class="container">
 <div class="about-grid">
@@ -539,27 +534,32 @@ section{padding:70px 0}
 <h2 class="section-title">درباره من</h2>
 
 <p>
-طراحی گرافیک برای من فراتر از ساختن یک تصویر زیباست؛
-فرآیندی برای انتقال مفهوم، ساخت شخصیت برند و ایجاد ارتباط
-میان یک کسب‌وکار و مخاطبان آن است.
+من امیر محمد سلطانی هستم؛ طراح گرافیک ۱۴ ساله‌ای که فعالیت خود را
+از پنج سال پیش آغاز کرده است. برای من طراحی گرافیک فراتر از ساختن
+یک تصویر زیباست؛ فرآیندی برای انتقال مفهوم، ساخت شخصیت برند و ایجاد
+ارتباط میان یک کسب‌وکار و مخاطبان آن است.
 </p>
 
 <p>
-در طول پنج سال فعالیت در حوزه طراحی گرافیک،
-تجربه کار با پروژه‌های مختلف و توسعه نگاه بصری خود را
-به دست آورده‌ام. بخش مهمی از تمرکز حرفه‌ای من بر طراحی
-هویت بصری و ایجاد سیستم‌های منسجم برای برندهاست.
+در طول این مسیر، تجربه فعالیت در پروژه‌های مختلف و همکاری با
+مجموعه‌های آموزشی و فرهنگی را به دست آورده‌ام؛ از جمله تجربه همکاری
+با مؤسسه آموزشی ماز و مجموعه فرهنگی کمیکا.
 </p>
 
 <p>
-در مسیر طراحی، تلاش می‌کنم هر پروژه را با توجه به شخصیت،
-اهداف و مخاطبان آن بررسی کنم و به راهکاری برسم که
-علاوه بر زیبایی، معنا و هویت مشخصی داشته باشد.
+تمرکز حرفه‌ای من بر طراحی هویت بصری، طراحی لوگو و ایجاد سیستم‌های
+گرافیکی منسجم است. تلاش می‌کنم هر پروژه را با توجه به شخصیت،
+اهداف و مخاطبان آن بررسی کنم و به راهکاری برسم که علاوه بر زیبایی،
+معنا و هویت مشخصی داشته باشد.
 </p>
 </div>
 
 <div class="profile-card">
-<div class="profile-monogram">SD</div>
+<img
+src="amir-profile.webp"
+alt="امیر محمد سلطانی، طراح گرافیک"
+class="profile-image"
+>
 <div class="profile-caption">AMIR MOHAMMAD SOLTANI</div>
 </div>
 
@@ -567,28 +567,32 @@ section{padding:70px 0}
 </div>
 </section>
 
+<!-- STATS -->
+
 <section class="stats">
 <div class="container">
 <div class="stats-grid">
 
 <div class="stat">
+<strong>14</strong>
+<span>سال سن</span>
+</div>
+
+<div class="stat">
 <strong>05+</strong>
-<span>سال تجربه طراحی</span>
+<span>سال سابقه فعالیت در طراحی</span>
 </div>
 
 <div class="stat">
 <strong>02</strong>
-<span>نرم‌افزار تخصصی اصلی</span>
-</div>
-
-<div class="stat">
-<strong>01</strong>
-<span>مقام اول استانی المپیاد مهارت</span>
+<span>مجموعه آموزشی و فرهنگی همکار</span>
 </div>
 
 </div>
 </div>
 </section>
+
+<!-- EXPERIENCE -->
 
 <section>
 <div class="container">
@@ -605,30 +609,40 @@ section{padding:70px 0}
 <div class="achievement">
 <span class="achievement-number">01 / EXPERIENCE</span>
 <h3>پنج سال فعالیت در طراحی گرافیک</h3>
-<p>تجربه در زمینه طراحی لوگو، هویت بصری و توسعه زبان گرافیکی برندها.</p>
+<p>
+تجربه فعالیت در زمینه طراحی لوگو، هویت بصری و توسعه زبان گرافیکی برندها.
+</p>
 </div>
 
 <div class="achievement">
-<span class="achievement-number">02 / MEMBERSHIP</span>
-<h3>عضو متنا</h3>
-<p>عضویت در مجموعه متنا در مسیر فعالیت‌های مرتبط با طراحی.</p>
+<span class="achievement-number">02 / COLLABORATION</span>
+<h3>مؤسسه آموزشی ماز</h3>
+<p>
+تجربه همکاری با مجموعه آموزشی ماز در زمینه فعالیت‌های طراحی گرافیک.
+</p>
 </div>
 
 <div class="achievement">
-<span class="achievement-number">03 / MEMBERSHIP</span>
-<h3>عضو مجمع طراحان گرافیک</h3>
-<p>حضور در جمع فعالان و طراحان حوزه گرافیک.</p>
+<span class="achievement-number">03 / COLLABORATION</span>
+<h3>مجموعه فرهنگی کمیکا</h3>
+<p>
+تجربه همکاری با مجموعه فرهنگی کمیکا در زمینه فعالیت‌های گرافیکی.
+</p>
 </div>
 
 <div class="achievement">
 <span class="achievement-number">04 / AWARD</span>
 <h3>مقام اول استانی المپیاد مهارت</h3>
-<p>کسب مقام اول در سطح استانی در حوزه مهارت‌های گرافیک.</p>
+<p>
+کسب مقام اول در سطح استانی در حوزه مهارت‌های گرافیک.
+</p>
 </div>
 
 </div>
 </div>
 </section>
+
+<!-- SKILLS -->
 
 <section class="skills-section">
 <div class="container">
@@ -644,17 +658,23 @@ section{padding:70px 0}
 
 <div class="skill">
 <h3>Adobe Photoshop</h3>
-<p>طراحی گرافیک، ترکیب‌بندی، ویرایش تصاویر و توسعه ارائه‌های بصری.</p>
+<p>
+طراحی گرافیک، ترکیب‌بندی، ویرایش تصاویر و توسعه ارائه‌های بصری.
+</p>
 </div>
 
 <div class="skill">
 <h3>Adobe Illustrator</h3>
-<p>طراحی لوگو، نشانه، عناصر وکتور و ساختارهای گرافیکی هویت برند.</p>
+<p>
+طراحی لوگو، نشانه، عناصر وکتور و ساختارهای گرافیکی هویت برند.
+</p>
 </div>
 
 </div>
 </div>
 </section>
+
+<!-- PHILOSOPHY -->
 
 <section class="approach">
 <div class="container">
@@ -683,6 +703,8 @@ section{padding:70px 0}
 </div>
 </div>
 </section>
+
+<!-- CTA -->
 
 <section class="cta">
 <div class="container">
