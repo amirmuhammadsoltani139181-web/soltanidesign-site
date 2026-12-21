@@ -83,6 +83,10 @@
       font-size: 13px;
     }
 
+    .nav-links a {
+      transition: color .3s ease;
+    }
+
     .nav-links a:hover {
       color: var(--gold-light);
     }
@@ -278,43 +282,55 @@
       font-family: 'DM Sans', sans-serif;
     }
 
+    /* GALLERY */
+
     .gallery {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
     }
 
     .gallery-item {
+      width: 100%;
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--line);
       overflow: hidden;
       position: relative;
+      align-self: start;
     }
 
     .gallery-item img {
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
       display: block;
-      transition: transform .6s ease;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      object-fit: contain;
+      transition: transform .6s ease, filter .5s ease;
     }
 
     .gallery-item:hover img {
-      transform: scale(1.04);
+      transform: scale(1.015);
+      filter: brightness(1.06);
     }
 
     .gallery-item.wide {
       grid-column: 1 / -1;
+      width: 100%;
     }
 
     .gallery-item.wide img {
-      height: 430px;
+      width: 100%;
+      height: auto;
+      min-height: 0;
     }
 
     .gallery-caption {
       padding: 17px 20px;
       color: var(--gold-light);
       font-size: 13px;
+      border-top: 1px solid var(--line);
     }
 
     .details {
@@ -387,6 +403,8 @@
       flex-wrap: wrap;
     }
 
+    /* RESPONSIVE */
+
     @media(max-width: 750px) {
       .nav-links {
         display: none;
@@ -415,15 +433,21 @@
 
       .gallery {
         grid-template-columns: 1fr;
+        gap: 20px;
       }
 
+      .gallery-item,
       .gallery-item.wide {
         grid-column: auto;
+        width: 100%;
+        min-height: 0;
       }
 
       .gallery-item img,
       .gallery-item.wide img {
-        height: 260px;
+        width: 100%;
+        height: auto;
+        min-height: 0;
       }
 
       .details {
@@ -569,37 +593,37 @@
       <div class="gallery">
 
         <div class="gallery-item wide">
-          <img src="462/AUREL/aurel-01.jpg" alt="AUREL project image 01">
+          <img src="462/AUREL/aurel-01.jpg" alt="AUREL project image 01" loading="lazy">
           <div class="gallery-caption">AUREL — BRAND IDENTITY 01</div>
         </div>
 
         <div class="gallery-item">
-          <img src="462/AUREL/aurel-02.jpg" alt="AUREL project image 02">
+          <img src="462/AUREL/aurel-02.jpg" alt="AUREL project image 02" loading="lazy">
           <div class="gallery-caption">BRAND IDENTITY 02</div>
         </div>
 
         <div class="gallery-item">
-          <img src="462/AUREL/aurel-03.jpg" alt="AUREL project image 03">
+          <img src="462/AUREL/aurel-03.jpg" alt="AUREL project image 03" loading="lazy">
           <div class="gallery-caption">BRAND IDENTITY 03</div>
         </div>
 
         <div class="gallery-item">
-          <img src="462/AUREL/aurel-04.jpg" alt="AUREL project image 04">
+          <img src="462/AUREL/aurel-04.jpg" alt="AUREL project image 04" loading="lazy">
           <div class="gallery-caption">BRAND IDENTITY 04</div>
         </div>
 
         <div class="gallery-item">
-          <img src="462/AUREL/aurel-05.jpg" alt="AUREL project image 05">
+          <img src="462/AUREL/aurel-05.jpg" alt="AUREL project image 05" loading="lazy">
           <div class="gallery-caption">BRAND IDENTITY 05</div>
         </div>
 
         <div class="gallery-item">
-          <img src="462/AUREL/aurel-06.jpg" alt="AUREL project image 06">
+          <img src="462/AUREL/aurel-06.jpg" alt="AUREL project image 06" loading="lazy">
           <div class="gallery-caption">BRAND IDENTITY 06</div>
         </div>
 
         <div class="gallery-item">
-          <img src="462/AUREL/aurel-07.jpg" alt="AUREL project image 07">
+          <img src="462/AUREL/aurel-07.jpg" alt="AUREL project image 07" loading="lazy">
           <div class="gallery-caption">BRAND IDENTITY 07</div>
         </div>
 
