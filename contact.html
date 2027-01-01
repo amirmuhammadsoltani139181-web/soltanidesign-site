@@ -460,23 +460,56 @@ footer {
   }
 }
 
+/* Shared Soltani Design layout system */
+.site-header{position:sticky;top:0;z-index:100;width:100%;min-height:82px;display:flex;align-items:center;padding:10px 0;color:#f2e9dc;background:rgba(23,18,15,.92);border-bottom:1px solid rgba(242,233,220,.09);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.site-navbar{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.site-brand{display:inline-flex;align-items:center;gap:11px;min-width:0;color:#f2e9dc}
+.site-logo{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:contain}
+.site-brand-copy{display:flex;flex-direction:column;gap:3px;direction:ltr}
+.site-brand-name{font:700 14px/1.2 "Manrope",sans-serif;letter-spacing:.7px;white-space:nowrap}
+.site-brand-sub{color:#aa9b8a;font:9px/1.2 "Manrope",sans-serif;letter-spacing:2.2px;white-space:nowrap}
+.site-nav-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(16px,2.5vw,32px)}
+.site-nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;color:#c9bdae;font:500 12px/1.5 "Estedad",sans-serif;transition:color .22s ease,background .22s ease,border-color .22s ease,transform .22s ease}
+.site-nav-links a:hover,.site-nav-links a.active{color:#e3cba8}
+.site-nav-links .site-nav-cta{min-height:42px;padding:9px 19px;border:1px solid rgba(199,164,119,.42);border-radius:999px;background:rgba(199,164,119,.08);color:#e3cba8}
+.site-nav-links .site-nav-cta:hover{transform:translateY(-1px);border-color:#c7a477;background:#c7a477;color:#17120f}
+.site-menu-btn{display:none;width:43px;height:43px;place-items:center;border:1px solid rgba(242,233,220,.16);border-radius:13px;background:rgba(242,233,220,.045);color:#f2e9dc;font:22px/1 "Manrope",sans-serif;cursor:pointer}
+.site-footer{background:#17120f;color:#aa9b8a;border-top:1px solid rgba(242,233,220,.09);padding:27px 0}
+.site-footer-content{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.site-footer-brand{color:#f2e9dc;font:700 13px/1.5 "Manrope",sans-serif;letter-spacing:2px;direction:ltr}
+.site-footer-links{display:flex;align-items:center;gap:22px;font:11px/1.8 "Estedad",sans-serif}
+.site-footer-links a{transition:color .2s ease}
+.site-footer-links a:hover{color:#e3cba8}
+.site-footer-copy{color:#8f8275;font:10px/1.8 "Manrope","Estedad",sans-serif;direction:ltr}
+.hero h1{font-size:clamp(2.25rem,5.2vw,4.25rem);line-height:1.42;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+.hero p,.hero .hero-desc,.hero .hero-description{line-height:2.35}
+.section-heading h2,.section-title{line-height:1.65;text-wrap:balance}
+@media(max-width:760px){.site-header{min-height:72px;padding:9px 0}.site-logo{width:43px;height:43px;flex-basis:43px}.site-brand-name{font-size:13px}.site-brand-sub{font-size:8px;letter-spacing:1.9px}.site-menu-btn{display:inline-grid}.site-nav-links{display:none;position:absolute;top:calc(100% + 1px);right:5%;left:5%;z-index:110;padding:12px;flex-direction:column;align-items:stretch;gap:4px;border:1px solid rgba(242,233,220,.12);border-radius:17px;background:rgba(23,18,15,.98);box-shadow:0 18px 45px rgba(0,0,0,.28)}.site-nav-links.active{display:flex}.site-nav-links a{justify-content:flex-start;min-height:43px;padding:8px 12px;border-radius:10px}.site-nav-links .site-nav-cta{justify-content:center;margin-top:4px}.site-footer-content{flex-direction:column;justify-content:center;text-align:center;gap:13px}.site-footer-links{justify-content:center;flex-wrap:wrap}}
+@media(max-width:420px){.site-brand{gap:8px}.site-logo{width:39px;height:39px;flex-basis:39px}.site-brand-name{font-size:12px}.site-footer-links{gap:15px}}
+@media(prefers-reduced-motion:reduce){.site-nav-links a,.site-footer-links a{transition:none!important}}
 </style>
 <meta property="og:image" content="https://amirmuhammadsoltani139181-web.github.io/soltanidesign-site/og-cover.png">
 <meta name="twitter:image" content="https://amirmuhammadsoltani139181-web.github.io/soltanidesign-site/og-cover.png">
 </head>
 
 <body>
-<header>
-    <div class="container nav">
-        <a href="index.html" class="logo">SOLTANI <span>DESIGN</span></a>
-        <nav>
-            <a href="index.html">خانه</a>
-            <a href="portfolio.html">نمونه‌کارها</a>
-            <a href="about.html">درباره من</a>
-            <a href="contact.html" class="active">ارتباط</a>
-        </nav>
-        <a href="index.html" class="back-btn">بازگشت به خانه ←</a>
-    </div>
+<header class="site-header">
+  <div class="container site-navbar">
+    <a href="index.html" class="site-brand" aria-label="صفحه اصلی سلطانی دیزاین">
+      <img class="site-logo" src="og-square.svg" alt="لوگوی Soltani Design" width="1200" height="1200" decoding="async">
+      <span class="site-brand-copy">
+        <span class="site-brand-name">SOLTANI DESIGN</span>
+        <span class="site-brand-sub">DESIGN STUDIO</span>
+      </span>
+    </a>
+    <button class="site-menu-btn" id="siteMenuBtn" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="siteNavLinks">☰</button>
+    <nav class="site-nav-links" id="siteNavLinks" aria-label="ناوبری اصلی">
+      <a href="index.html">خانه</a>
+      <a href="portfolio.html">نمونه‌کارها</a>
+      <a href="about.html">درباره من</a>
+      <a href="contact.html" class="site-nav-cta" aria-current="page">شروع همکاری ↗</a>
+    </nav>
+  </div>
 </header>
 
 <section class="hero">
@@ -605,12 +638,16 @@ footer {
     </div>
 </section>
 
-<footer>
-    <div class="container footer-content">
-        <div class="footer-logo">SOLTANI DESIGN</div>
-        <div>اندیشه‌ای روشن، هویتی متمایز.</div>
-        <div>© 2026 تمامی حقوق محفوظ است.</div>
-    </div>
+<footer class="site-footer">
+  <div class="container site-footer-content">
+    <a href="index.html" class="site-footer-brand">SOLTANI DESIGN</a>
+    <nav class="site-footer-links" aria-label="پیوندهای پایین صفحه">
+      <a href="portfolio.html">نمونه‌کارها</a>
+      <a href="about.html">درباره من</a>
+      <a href="contact.html">ارتباط</a>
+    </nav>
+    <span class="site-footer-copy">© 2026 Soltani Design · All rights reserved.</span>
+  </div>
 </footer>
 
 <script>
@@ -678,5 +715,26 @@ contactForm.addEventListener("submit", function (event) {
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "43ec7943b3f34ef3aa165fc186002864"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script>
+(() => {
+  const button = document.getElementById("siteMenuBtn");
+  const navigation = document.getElementById("siteNavLinks");
+  if (!button || !navigation) return;
+  const closeMenu = () => {
+    navigation.classList.remove("active");
+    button.textContent = "☰";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "باز کردن منو");
+  };
+  button.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("active");
+    button.textContent = isOpen ? "×" : "☰";
+    button.setAttribute("aria-expanded", String(isOpen));
+    button.setAttribute("aria-label", isOpen ? "بستن منو" : "باز کردن منو");
+  });
+  navigation.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+})();
+</script>
 </body>
 </html>
