@@ -1751,6 +1751,31 @@ footer {
   .site-nav-links a,.site-footer-links a { transition:none!important; }
 }
 
+
+/* Unified page rhythm and component surfaces */
+.container{width:min(1160px,90%);margin-inline:auto}
+.section{padding-block:clamp(68px,7.5vw,96px)}
+.section-heading{margin-bottom:clamp(30px,4vw,44px)}
+.service-grid{gap:22px}
+.service-card{min-height:250px;padding:30px 26px;border-radius:24px 24px 24px 8px}
+.service-card:nth-child(2),.service-card:nth-child(3){border-radius:24px 24px 24px 8px}
+.project-grid{gap:24px}
+.project-card,.process-item{border-radius:22px}
+.project-card:nth-child(2),.project-card:nth-child(4){border-radius:22px}
+.project-art{min-height:280px}
+.project-info{gap:16px}
+.process{border-radius:48px 48px 0 0}
+.cta-box{border-radius:36px;padding:clamp(42px,6vw,68px) clamp(20px,4vw,36px)}
+@media(max-width:760px){
+ .section{padding-block:64px}
+ .service-grid{gap:16px}
+ .service-card,.service-card:nth-child(2),.service-card:nth-child(3){min-height:0;padding:25px 22px;border-radius:20px}
+ .project-grid{gap:18px}
+ .project-art{min-height:240px}
+ .process{border-radius:32px 32px 0 0}
+ .cta-box{border-radius:28px 18px 28px 18px}
+}
+
 </style>
 <script type="application/ld+json">
 {
