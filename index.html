@@ -477,6 +477,23 @@ header {
   box-shadow:0 24px 65px rgba(0,0,0,.22);
 }
 
+.og-square-wrap {
+  display:flex;
+  justify-content:center;
+  margin-top:30px;
+}
+
+.og-square-image {
+  display:block;
+  width:min(100%, 320px);
+  height:auto;
+  aspect-ratio:1;
+  object-fit:contain;
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:0 20px 55px rgba(0,0,0,.2);
+}
+
 @media(max-width:600px) {
   .og-banner-section {
     padding:18px 0 38px;
@@ -1567,12 +1584,23 @@ footer {
       <img
         class="og-banner-image"
         src="og-cover.png"
-        alt="بنر معرفی سلطانی دیزاین"
+        alt="بنر افقی معرفی استودیو سلطانی دیزاین"
         width="1733"
         height="907"
         loading="lazy"
         decoding="async"
       >
+      <div class="og-square-wrap">
+        <img
+          class="og-square-image"
+          src="og-square.svg"
+          alt="نشان مربعی برند Soltani Design، سلطانی دیزاین"
+          width="1200"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
     </div>
   </section>
 
