@@ -625,6 +625,137 @@ footer {
     gap: 10px;
   }
 }
+
+
+/* SOLTANI DESIGN — refined interactive controls */
+.btn,
+.btn.primary,
+.cta-btn,
+.contact-link,
+.back,
+.back-btn,
+.submit-btn,
+.nav-cta {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 23px;
+  border: 1px solid rgba(199,164,119,.42);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c7a477 0%, #b89468 100%);
+  color: #17120f !important;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.18);
+  transition: transform .24s ease, background .24s ease, color .24s ease, border-color .24s ease, box-shadow .24s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:not(.primary),
+.back,
+.back-btn {
+  background: rgba(242,233,220,.035);
+  color: #f2e9dc !important;
+  border-color: rgba(242,233,220,.19);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+.btn:hover,
+.btn.primary:hover,
+.cta-btn:hover,
+.contact-link:hover,
+.back:hover,
+.back-btn:hover,
+.submit-btn:hover,
+.nav-cta:hover {
+  transform: translateY(-2px);
+  background: #eee2d1;
+  color: #17120f !important;
+  border-color: #eee2d1;
+  box-shadow: 0 10px 25px rgba(0,0,0,.2), 0 5px 18px rgba(199,164,119,.12);
+}
+.btn:active,
+.cta-btn:active,
+.contact-link:active,
+.back:active,
+.back-btn:active,
+.submit-btn:active,
+.nav-cta:active {
+  transform: translateY(0) scale(.98);
+  box-shadow: none;
+}
+.btn:focus-visible,
+.cta-btn:focus-visible,
+.contact-link:focus-visible,
+.back:focus-visible,
+.back-btn:focus-visible,
+.submit-btn:focus-visible,
+.nav-cta:focus-visible,
+.filter-btn:focus-visible,
+.menu-btn:focus-visible {
+  outline: 2px solid #e3cba8;
+  outline-offset: 4px;
+}
+.btn span,
+.btn .arrow,
+.cta-btn .arrow {
+  transition: transform .24s ease;
+}
+.btn:hover span,
+.btn:hover .arrow,
+.cta-btn:hover .arrow {
+  transform: translate(2px,-2px);
+}
+.filter-btn {
+  min-height: 38px;
+  padding: 8px 17px;
+  border: 1px solid rgba(242,233,220,.16);
+  border-radius: 999px;
+  background: rgba(242,233,220,.035);
+  color: #d9cdbd;
+  font: inherit;
+  cursor: pointer;
+  transition: background .22s ease, color .22s ease, border-color .22s ease, transform .22s ease;
+}
+.filter-btn:hover,
+.filter-btn.active {
+  background: #c7a477;
+  color: #17120f;
+  border-color: #c7a477;
+  transform: translateY(-1px);
+}
+.menu-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(242,233,220,.16);
+  border-radius: 14px;
+  background: rgba(242,233,220,.045);
+  color: #f2e9dc;
+  cursor: pointer;
+  transition: background .22s ease, border-color .22s ease, transform .22s ease;
+}
+.menu-btn:hover {
+  background: rgba(199,164,119,.16);
+  border-color: rgba(199,164,119,.55);
+  transform: translateY(-1px);
+}
+.submit-btn:disabled {
+  opacity: .65;
+  cursor: wait;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .cta-btn, .contact-link, .back, .back-btn, .submit-btn,
+  .nav-cta, .filter-btn, .menu-btn, .btn span, .btn .arrow {
+    transition: none !important;
+  }
+}
+
 </style>
 <meta property="og:image" content="https://amirmuhammadsoltani139181-web.github.io/soltanidesign-site/462/VANTA/vanta-01.jpg">
 <meta name="twitter:image" content="https://amirmuhammadsoltani139181-web.github.io/soltanidesign-site/462/VANTA/vanta-01.jpg">
