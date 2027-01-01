@@ -835,6 +835,33 @@ footer {
   .site-nav-links a,.site-footer-links a { transition:none!important; }
 }
 
+
+/* Unified page rhythm and component surfaces */
+.container{width:min(1160px,90%);margin-inline:auto}
+.hero{padding-block:clamp(68px,7.5vw,96px) clamp(48px,6vw,72px)}
+.hero h1{line-height:1.42}
+.hero-bottom{margin-top:28px;align-items:center}
+.projects{padding:clamp(42px,5vw,60px) 0 clamp(68px,7.5vw,96px)}
+.project-grid{gap:38px 24px}
+.project-image{height:auto;aspect-ratio:1.28/1;border-radius:22px}
+.project-info{padding:20px 4px 0}
+.project-title{line-height:1.6}
+.feature{padding-block:clamp(58px,7vw,88px)}
+.feature-content{gap:clamp(28px,5vw,60px);align-items:center}
+.feature-image{border-radius:24px;overflow:hidden}
+.cta{padding-block:clamp(58px,7vw,86px)}
+@media(max-width:760px){
+ .hero{padding-block:58px 42px}
+ .hero-bottom{gap:20px}
+ .projects{padding-block:36px 64px}
+ .project-grid{gap:32px}
+ .project-image{aspect-ratio:1.12/1}
+ .feature{padding-block:56px}
+ .feature-content{gap:28px}
+ .feature-image{border-radius:20px}
+ .cta{padding-block:58px}
+}
+
 </style>
 <meta property="og:image" content="https://amirmuhammadsoltani139181-web.github.io/soltanidesign-site/og-cover.png">
 <meta name="twitter:image" content="https://amirmuhammadsoltani139181-web.github.io/soltanidesign-site/og-cover.png">
