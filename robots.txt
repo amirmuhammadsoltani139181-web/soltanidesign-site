@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://amirmuhammadsoltani139181-web.github.io/soltanidesign-site/sitemap.xml
+Sitemap: https://amirmuhammadsoltani139181-web.github.io/soltanidesign-site/sitemap-alt.xml
