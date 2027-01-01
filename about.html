@@ -811,6 +811,34 @@ section{padding:70px 0}
   .site-nav-links a,.site-footer-links a { transition:none!important; }
 }
 
+
+/* Unified page rhythm and component surfaces */
+.container{width:min(1160px,90%);margin-inline:auto}
+.hero{min-height:0;padding-block:clamp(76px,8vw,108px)}
+.hero-content{padding-block:0}
+section{padding-block:clamp(68px,7.5vw,96px)}
+.section-title{margin-top:10px}
+.section-desc{line-height:2.25}
+.about-grid{gap:clamp(30px,5vw,60px)}
+.profile-card{border-radius:24px;overflow:hidden}
+.stats-grid{gap:18px}
+.stat,.achievement,.skill{border:1px solid var(--line);border-radius:20px;background:rgba(43,32,24,.42);padding:24px}
+.stat strong{line-height:1.25}
+.achievements,.skills-grid{gap:18px}
+.achievement{transition:border-color .2s ease,background .2s ease}
+.achievement:hover{transform:none;border-color:rgba(199,164,119,.4);background:rgba(43,32,24,.62)}
+.skill{min-height:100%}
+.approach-content,.cta{border-radius:24px}
+.cta{padding:clamp(38px,5vw,60px) 24px}
+@media(max-width:760px){
+ .hero{padding-block:62px}
+ section{padding-block:62px}
+ .stats-grid,.achievements,.skills-grid{gap:14px}
+ .stat,.achievement,.skill{padding:21px;border-radius:18px}
+ .profile-card{border-radius:20px}
+ .cta{padding:38px 20px}
+}
+
 </style>
 <meta property="og:image" content="https://amirmuhammadsoltani139181-web.github.io/soltanidesign-site/og-cover.png">
 <meta name="twitter:image" content="https://amirmuhammadsoltani139181-web.github.io/soltanidesign-site/og-cover.png">
