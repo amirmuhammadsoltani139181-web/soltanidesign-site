@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<defs>
+  <radialGradient id="bg" cx="48%" cy="38%" r="78%"><stop offset="0" stop-color="#2b2019"/><stop offset=".62" stop-color="#1c1511"/><stop offset="1" stop-color="#120e0b"/></radialGradient>
+  <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2df"/><stop offset="1" stop-color="#d9c6ae"/></linearGradient>
+  <pattern id="grain" width="120" height="120" patternUnits="userSpaceOnUse"><circle cx="12" cy="18" r="1" fill="#fff" opacity=".08"/><circle cx="83" cy="64" r=".8" fill="#fff" opacity=".06"/><circle cx="47" cy="103" r=".7" fill="#fff" opacity=".07"/></pattern>
+</defs>
+<rect width="1200" height="1200" fill="url(#bg)"/>
+<path d="M0 210C240 80 350 160 510 0H780C600 250 450 280 280 430 160 540 100 620 0 700Z" fill="#fff" opacity=".018"/>
+<path d="M1200 430C1000 570 950 760 760 900c-110 80-210 130-330 300h-250c190-240 360-330 520-500 170-180 250-300 500-430Z" fill="#fff" opacity=".018"/>
+<rect width="1200" height="1200" fill="url(#grain)"/>
+<circle cx="600" cy="430" r="245" fill="none" stroke="#e7d6c1" stroke-opacity=".17" stroke-width="2"/>
+<circle cx="600" cy="430" r="220" fill="none" stroke="#e7d6c1" stroke-opacity=".08" stroke-width="1"/>
+<g fill="url(#cream)" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
+  <text x="570" y="545" font-size="430" font-weight="400">S</text>
+  <text x="675" y="545" font-size="390" font-weight="400">D</text>
+  <text x="600" y="810" font-size="76" letter-spacing="10">SOLTANI DESIGN</text>
+</g>
+<path d="M270 875H450M750 875H930" stroke="#e7d6c1" stroke-width="2" opacity=".75"/>
+<text x="600" y="930" fill="#e7d6c1" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" letter-spacing="8">GRAPHIC DESIGN &amp; CREATIVE STUDIO</text>
+</svg>
