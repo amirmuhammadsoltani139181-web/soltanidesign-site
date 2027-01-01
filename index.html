@@ -112,22 +112,20 @@ header {
 }
 
 .logo {
-  width:44px;
-  height:44px;
-  display:grid;
-  place-items:center;
-  border:1px solid rgba(199,164,119,.65);
-  border-radius:42% 58% 53% 47% / 50% 42% 58% 50%;
-  color:var(--gold-light);
-  font:700 15px "DM Sans";
-  transform:rotate(-8deg);
-  transition:.5s;
+  width:56px;
+  height:56px;
+  display:block;
+  flex:0 0 56px;
+  object-fit:contain;
+  border:0;
+  border-radius:10px;
+  transform:none;
+  transition:.35s;
 }
 
 .brand:hover .logo {
-  transform:rotate(0) scale(1.06);
-  border-radius:50%;
-  box-shadow:0 0 25px rgba(199,164,119,.2);
+  transform:scale(1.05);
+  box-shadow:0 0 22px rgba(199,164,119,.16);
 }
 
 .brand-name {
@@ -475,23 +473,6 @@ header {
   border:1px solid var(--line);
   border-radius:26px;
   box-shadow:0 24px 65px rgba(0,0,0,.22);
-}
-
-.og-square-wrap {
-  display:flex;
-  justify-content:center;
-  margin-top:30px;
-}
-
-.og-square-image {
-  display:block;
-  width:min(100%, 320px);
-  height:auto;
-  aspect-ratio:1;
-  object-fit:contain;
-  border:1px solid var(--line);
-  border-radius:24px;
-  box-shadow:0 20px 55px rgba(0,0,0,.2);
 }
 
 @media(max-width:600px) {
@@ -1496,7 +1477,7 @@ footer {
   <div class="container navbar">
 
     <a href="index.html" class="brand">
-      <div class="logo">SD</div>
+      <img class="logo" src="og-square.svg" alt="لوگوی Soltani Design" width="1200" height="1200">
       <div>
         <div class="brand-name english">SOLTANI DESIGN</div>
         <div class="brand-sub english">DESIGN STUDIO</div>
@@ -1590,17 +1571,6 @@ footer {
         loading="lazy"
         decoding="async"
       >
-      <div class="og-square-wrap">
-        <img
-          class="og-square-image"
-          src="og-square.svg"
-          alt="نشان مربعی برند Soltani Design، سلطانی دیزاین"
-          width="1200"
-          height="1200"
-          loading="lazy"
-          decoding="async"
-        >
-      </div>
     </div>
   </section>
 
@@ -1933,7 +1903,7 @@ footer {
   <div class="container footer-content">
 
     <a href="index.html" class="brand">
-      <div class="logo">SD</div>
+      <img class="logo" src="og-square.svg" alt="لوگوی Soltani Design" width="1200" height="1200">
       <div>
         <div class="brand-name english">SOLTANI DESIGN</div>
         <div class="brand-sub english">DESIGN STUDIO</div>
