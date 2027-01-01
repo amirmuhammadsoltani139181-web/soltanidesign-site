@@ -1776,6 +1776,37 @@ footer {
  .cta-box{border-radius:28px 18px 28px 18px}
 }
 
+
+/* Soltani Design — interactive motion layer */
+:root{--sd-pointer-x:50vw;--sd-pointer-y:35vh;--sd-progress:0}
+html{scroll-behavior:smooth}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.48;background:radial-gradient(520px circle at var(--sd-pointer-x) var(--sd-pointer-y),rgba(199,164,119,.105),transparent 68%);transition:opacity .35s ease}
+.site-header,.site-footer{position:relative;z-index:100}
+.sd-progress{position:fixed;inset:0 0 auto;height:2px;z-index:200;pointer-events:none;background:rgba(242,233,220,.07)}
+.sd-progress span{display:block;width:100%;height:100%;transform:scaleX(var(--sd-progress));transform-origin:right center;background:linear-gradient(90deg,#8f7458,#e3cba8,#c7a477);box-shadow:0 0 12px rgba(199,164,119,.45)}
+.sd-reveal{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--sd-delay,0ms)}
+.sd-reveal.sd-visible{opacity:1;transform:translate3d(0,0,0)}
+.sd-tilt{position:relative;isolation:isolate;transform-style:preserve-3d;transition:transform .28s ease,border-color .3s ease,box-shadow .3s ease}
+.sd-tilt::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:0;background:radial-gradient(260px circle at var(--sd-card-x,50%) var(--sd-card-y,50%),rgba(227,203,168,.13),transparent 72%);transition:opacity .25s ease}
+.sd-tilt.sd-tilt-active::after{opacity:1}
+.hero .hero-art,.hero .profile-card,.hero .hero-content{transform-style:preserve-3d}
+.site-nav-links a,.site-footer-links a,.btn,.cta-btn,.project-link,.contact-link,.filter-btn{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover) and (pointer:fine){
+ .sd-tilt.sd-tilt-active{transform:perspective(950px) rotateX(var(--sd-rotate-x,0deg)) rotateY(var(--sd-rotate-y,0deg)) translateY(-4px);box-shadow:0 22px 55px rgba(0,0,0,.2)}
+ .site-nav-links a:hover,.site-footer-links a:hover{filter:brightness(1.18)}
+}
+@media(max-width:760px){
+ body::after{opacity:.2;background:radial-gradient(300px circle at var(--sd-pointer-x) var(--sd-pointer-y),rgba(199,164,119,.07),transparent 72%)}
+ .sd-reveal{transform:translate3d(0,18px,0);transition-duration:.65s}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ body::after{display:none}
+ .sd-progress{display:none}
+ .sd-reveal{opacity:1!important;transform:none!important;transition:none!important}
+ .sd-tilt,.sd-tilt::after{transform:none!important;transition:none!important}
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -2326,5 +2357,105 @@ if ("IntersectionObserver" in window) {
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "43ec7943b3f34ef3aa165fc186002864"}'></script>
   <!-- End Cloudflare Web Analytics -->
+
+<script id="soltani-motion-system">
+(() => {
+  const root = document.documentElement;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const progress = document.createElement("div");
+  progress.className = "sd-progress";
+  progress.setAttribute("aria-hidden","true");
+  progress.innerHTML = "<span></span>";
+  document.body.appendChild(progress);
+
+  let scrollQueued = false;
+  const updateScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    root.style.setProperty("--sd-progress", max > 0 ? String(window.scrollY / max) : "0");
+    scrollQueued = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!scrollQueued) {
+      scrollQueued = true;
+      window.requestAnimationFrame(updateScroll);
+    }
+  }, {passive:true});
+  window.addEventListener("resize", updateScroll, {passive:true});
+  updateScroll();
+
+  if (reduced) return;
+
+  const revealTargets = [
+    ".hero .eyebrow",".hero h1",".hero p",".hero .hero-desc",".hero .hero-description",
+    ".hero .hero-actions",".hero .hero-note",".hero .hero-art",".hero .profile-card",
+    ".section-heading",".about-grid > *",".service-card",".project-card",
+    ".process-item",".feature-content",".feature-image",".feature-text",
+    ".achievement",".skills-grid > *",".contact-grid > *",".cta .container > *",
+    ".og-banner-section",".stats-section"
+  ].join(",");
+  const targets = [...document.querySelectorAll(revealTargets)];
+  const unique = [...new Set(targets)];
+  unique.forEach((el,index) => {
+    if (el.closest(".site-header,.site-footer")) return;
+    el.classList.add("sd-reveal");
+    const siblingIndex = [...(el.parentElement?.children || [])].indexOf(el);
+    el.style.setProperty("--sd-delay", Math.min(siblingIndex,5) * 75 + "ms");
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("sd-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12,rootMargin:"0px 0px -35px 0px"});
+    unique.forEach(el => { if (el.classList.contains("sd-reveal")) observer.observe(el); });
+  } else {
+    unique.forEach(el => el.classList.add("sd-visible"));
+  }
+
+  if (finePointer) {
+    let pointerQueued = false, pointerX = 0, pointerY = 0;
+    document.addEventListener("pointermove", event => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!pointerQueued) {
+        pointerQueued = true;
+        requestAnimationFrame(() => {
+          root.style.setProperty("--sd-pointer-x", pointerX + "px");
+          root.style.setProperty("--sd-pointer-y", pointerY + "px");
+          pointerQueued = false;
+        });
+      }
+    }, {passive:true});
+
+    const tiltSelector = ".service-card,.project-card,.achievement,.profile-card,.contact-form,.contact-info,.feature-image,.process-item";
+    document.querySelectorAll(tiltSelector).forEach(card => {
+      card.classList.add("sd-tilt");
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        const rotateY = (x - .5) * 5;
+        const rotateX = (.5 - y) * 5;
+        card.style.setProperty("--sd-rotate-x", rotateX.toFixed(2) + "deg");
+        card.style.setProperty("--sd-rotate-y", rotateY.toFixed(2) + "deg");
+        card.style.setProperty("--sd-card-x", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--sd-card-y", (y * 100).toFixed(1) + "%");
+        card.classList.add("sd-tilt-active");
+      }, {passive:true});
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("sd-tilt-active");
+        card.style.removeProperty("--sd-rotate-x");
+        card.style.removeProperty("--sd-rotate-y");
+      }, {passive:true});
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
